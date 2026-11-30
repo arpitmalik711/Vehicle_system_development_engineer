@@ -7982,9 +7982,7 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
             <img class="yt-av" src="https://res.cloudinary.com/fvtkc10l/image/upload/v1791734500/Arpit_Malik_pic_qx6shm.jpg" alt="">
             <div><div class="yt-chn">Arpit Malik</div><div class="yt-chs">Vehicle Development Engineer</div></div>
             <a class="yt-pill" href="#contact">Connect</a>
-            <button class="yt-pill dark" id="ytBack" type="button">All explanations</button>
           </div>
-          <div class="yt-desc"><b>Explanation</b><span id="wtND"></span></div>
         </div>
         <div class="yt-pl" role="complementary" aria-label="Playlist">
           <div class="yt-plh"><h3>Walkthroughs</h3><p>Arpit Malik &middot; <span id="wtPos"></span></p></div>
@@ -8024,7 +8022,7 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
   };
   var $=function(i){return document.getElementById(i)};
   var root=$('ytRoot'),modal=root,pane=$('reelsPane'),homeV=$('ytHome'),watchV=$('ytWatch'),grid=$('ytGrid'),chipsEl=$('ytChips'),
-      list=$('wtList'),player=$('wtPlayer'),nT=$('wtNT'),nD=$('wtND'),posEl=$('wtPos'),toast=$('ytToast');
+      list=$('wtList'),player=$('wtPlayer'),nT=$('wtNT'),posEl=$('wtPos'),toast=$('ytToast');
   var cur=-1,rows=[],filter='VD study 1',toastT=0,ov=null,ovPh=null,ovBo='';
   function ready(v){return !!(v.yt||v.mp4)}
   function thumbOf(v){return v.thumb||(v.yt?'https://img.youtube.com/vi/'+v.yt+'/hqdefault.jpg':'')}
@@ -8034,7 +8032,7 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
   function mark(i){
     cur=i;
     rows.forEach(function(r){r.btn.classList.toggle('on',r.i===i);r.idx.textContent=r.i===i?'▶':String(r.n)});
-    if(i>=0){nT.textContent=VIDEOS[i].title;nD.textContent=VIDEOS[i].desc;var g=inList(VIDEOS[i].tag);posEl.textContent=(g.indexOf(i)+1)+' / '+g.length}
+    if(i>=0){nT.textContent=VIDEOS[i].title;var g=inList(VIDEOS[i].tag);posEl.textContent=(g.indexOf(i)+1)+' / '+g.length}
   }
   /* ---- helpers ---- */
   function mkBtn(cls,html,label,fn){
@@ -8361,7 +8359,6 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
     m.src=v.mp4;
   });
   $('ytSideHome').addEventListener('click',showHome);
-  $('ytBack').addEventListener('click',showHome);
   backRow.addEventListener('click',showHome);
   $('tabReels').addEventListener('click',function(){if(pane.classList.contains('is-on')&&!watchV.hidden)showHome()});
   $('ytSidePlay').addEventListener('click',playAll);
