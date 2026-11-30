@@ -84,6 +84,9 @@ nav{
 .nav-logo-img{position:relative;height:40px;aspect-ratio:900/426;flex:none;letter-spacing:0}
 .nav-logo-img img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .nav-logo-img .nl-wave{filter:drop-shadow(0 0 3px rgba(255,40,50,.6))}
+@keyframes nlBlink{0%,100%{opacity:1}50%{opacity:.1}}
+@media(max-width:600px){.nav-logo-img .nl-wave{animation:nlBlink 1.4s ease-in-out infinite}}
+@media(prefers-reduced-motion:reduce){.nav-logo-img .nl-wave{animation:none}}
 .nav-links{display:flex;gap:32px}
 .nav-links a{font-family:var(--fm);font-size:11px;letter-spacing:2px;color:var(--text-sec);text-decoration:none;transition:color .2s}
 .nav-links a:hover{color:var(--gold)}
@@ -6285,6 +6288,24 @@ footer,.dl footer{font:400 12px/1.8 var(--body)}
 .li-post:hover .li-name{text-decoration:underline}
 
 .lip-h{font-weight:500;font-size:clamp(17px,2.2vw,20px);line-height:1.3;letter-spacing:-.005em;font-family:var(--cond)}
+/* clickable thumbs, video badge, lightbox (same behaviour as the A-arm investigation) */
+button.gth{appearance:none;-webkit-appearance:none;padding:0;cursor:pointer;color:inherit;transition:transform .18s,border-color .18s,box-shadow .18s}
+.gth:hover,.gth:focus-visible{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4);outline:none}
+.gth img,.gth video{pointer-events:none}
+.gth .vb{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:6px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;z-index:2}
+.gth .vb::before{content:'';margin-left:2px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #0b0e14}
+.gth .vb.wt{background:#38bdf8}
+.gth .vb.wt::before{border-color:transparent transparent transparent #082f49}
+.gg .gth.wt{width:110%;max-width:none;justify-self:start}
+@media(max-width:520px){.gg .gth.wt{width:100%}.gg .gth:not(.wt){width:91%}}
+.lb{position:fixed;inset:0;z-index:900;background:rgba(5,7,12,.95);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 24px}
+.lb-stage{max-width:min(94vw,980px);max-height:74vh;display:flex;align-items:center;justify-content:center}
+.lb-stage img,.lb-stage video{max-width:100%;max-height:74vh;border-radius:6px;box-shadow:0 32px 96px rgba(0,0,0,.8);object-fit:contain;background:#000}
+.lb-cap{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--sub);letter-spacing:.06em;text-align:center}
+.lb-btn{position:fixed;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.lb-btn:hover{background:rgba(255,255,255,.16)}
+.lb-x{top:14px;right:14px}.lb-p{left:12px;top:50%;transform:translateY(-50%)}.lb-n{right:12px;top:50%;transform:translateY(-50%)}
+@media(max-width:600px){.lb-p{left:4px}.lb-n{right:4px}.lb-btn{width:36px;height:36px}}
 .liwrap{margin-top:8px}.liwrap .li-post{max-width:260px}.liwrap .li-text{font-size:12px;line-height:17px;min-height:0}.liwrap .li-name{font-size:12px}.liwrap .li-sub{font-size:10px}.liwrap .li-react,.liwrap .li-impr{font-size:11px}
 </style>
 <div class="dl">
@@ -6292,28 +6313,32 @@ footer,.dl footer{font:400 12px/1.8 var(--body)}
     <h1>Front <em>Driveline</em> and Steering<br>Correction Before Final Welding</h1>
   <div class="meta"><b>Arpit Malik</b> · Chief Design Engineer, Team Daedalus Racing · NSUT, Delhi<br>BAJA SAE · ATVC</div>
   <p class="sub">Assembly validation showed <strong>excessive front CV axle articulation</strong> at full lock. The steering rack was moved <strong>~2 in forward and upward</strong> before welding. Result: <strong>48 endurance laps, AIR 2 overall</strong>.</p>
-  <div class="gth hero-img" data-fig="1"></div>
+  <div data-hero></div>
 </header>
 <main>
   <div class="tl">
     <div class="tli d"><div class="sl"><span>01</span> Problem</div><h4>One day before final chassis welding</h4>
       <p>Assembly validation showed <strong>excessive front CV axle articulation</strong> at full steering lock. Cause: rearward differential position.</p>
+      <div class="sl" style="margin-top:12px;text-transform:none;letter-spacing:.04em">Problem Statement</div>
+      <div class="gg" data-figs="v5"></div>
       <div class="gg" data-figs="2,8"></div></div>
     <div class="tli i"><div class="sl"><span>02</span> Objective</div><h4>Reduce axle angularity</h4>
       <p>Without compromising steering kinematics: preserve <strong>toe behaviour</strong>, minimise <strong>bump steer</strong> across 11 in of wheel travel.</p>
-      <div class="gg"><div class="gth" id="vid"></div></div></div>
+      <div class="gg" data-figs="v1"></div></div>
     <div class="tli"><div class="sl"><span>03</span> Analysis</div><h4>Kinematic study in LOTUS Shark</h4>
       <p>Rack repositioned <strong>~2 in forward and upward</strong>.</p>
+      <div class="sl" style="margin-top:12px;text-transform:none;letter-spacing:.04em">Lotus Shark Thought process</div>
+      <div class="gg" data-figs="v4"></div>
       <div class="gg" data-figs="3,4"></div></div>
     <div class="tli"><div class="sl"><span>04</span> Final Assembly</div><h4>Final assembly: axle angles from top view</h4>
       <div class="gg" data-figs="5"></div>
-      <div class="gg"><div class="gth" id="vid3"></div></div></div>
+      <div class="gg" data-figs="v3"></div></div>
     <div class="tli s"><div class="sl"><span>05</span> Validation</div><h4>Revised geometry validated</h4>
       <p>Trade-off: <strong>increased steering effort</strong>.</p>
       <div class="gg" data-figs="6,7"></div>
       </div>
     <div class="tli s"><div class="sl"><span>06</span> Outcome</div><h4>48 endurance laps · AIR 2 overall at ATVC</h4>
-      <div class="gg"><div class="gth" id="vid2"></div></div>
+      <div class="gg" data-figs="v2"></div>
       <p><strong>Takeaway:</strong> validate full-lock articulation at assembly, not after welding.</p></div>
       <div class="tli"><div class="sl"><span>07</span> LinkedIn post</div><h4>Shared publicly</h4>
       <div class="liwrap">
@@ -6349,39 +6374,97 @@ footer,.dl footer{font:400 12px/1.8 var(--body)}
     'image/upload/v1795286641/33_xwcxhu.jpg','image/upload/v1795286642/44_gnfsu8.jpg',
     'image/upload/v1795286643/55_pcgz5z.jpg','image/upload/v1795286644/66_lrzmqf.jpg','image/upload/v1795684025/15b2c0f9-8629-4871-b4b6-127b71e0a1e6_yw9akb.jpg'
   ];
-  function thumb(i){
-    var b=document.createElement('div');b.className='gth';fill(b,i);return b;
-  }
-  function fill(b,i){
-    var im=document.createElement('img');im.src=B+IMG[i];im.alt='Driveline correction, Fig. '+(i+1);im.loading='lazy';
-    im.onerror=function(){im.remove();b.firstChild&&b.removeChild(b.firstChild);b.insertBefore(document.createTextNode('Image unavailable'),b.firstChild)};
-    b.appendChild(im);
-    var f=document.createElement('span');f.className='fig';f.textContent='FIG. '+String(i+1).padStart(2,'0');b.appendChild(f);
-  }
-  var h=R.querySelector('[data-fig]');if(h)fill(h,0);
-  [].forEach.call(R.querySelectorAll('[data-figs]'),function(g){
-    g.getAttribute('data-figs').split(',').forEach(function(n){g.appendChild(thumb(+n-1))});
+  var VID={
+    v1:B+'video/upload/v1791031735/IMG_8105_abuexv.mp4',
+    v3:B+'video/upload/v1795684633/WhatsApp_Video_2026-11-26_at_2.46.40_PM_ybfxmf.mp4',
+    v2:B+'video/upload/v1795684023/WhatsApp_Video_2026-11-26_at_2.35.53_PM_md6otr.mp4',
+    v4:B+'video/upload/v1796001352/IMG_8978_pr9sdq.mp4',
+    v5:B+'video/upload/v1795999975/IMG_8976_zxocva.mp4'
+  };
+  /* Lightbox order = page order */
+  var ORDER=['1','v5','2','8','v1','v4','3','4','5','v3','6','7','v2'];
+  /* videos that also live in Explanations: played in that same player */
+  var WT={v4:'Lotus Shark Thought process',v5:'Problem Statement'};
+  var MEDIA=ORDER.map(function(k,idx){
+    var n=String(idx+1).padStart(2,'0');
+    if(k.charAt(0)==='v')return {key:k,t:'v',u:VID[k],c:(WT[k]||'Video — Driveline correction'+(k==='v2'?' · Car 31':'')),n:n};
+    return {key:k,t:'i',u:B+IMG[+k-1],c:'Fig. '+String(+k).padStart(2,'0')+' — Driveline correction',fig:'FIG. '+String(+k).padStart(2,'0'),n:n};
   });
-  var v=document.createElement('video');v.loop=true;v.muted=true;v.playsInline=true;v.controls=true;v.preload='metadata';
-  var s=document.createElement('source');s.src=B+'video/upload/v1791031735/IMG_8105_abuexv.mp4';v.appendChild(s);
-  R.getElementById('vid').appendChild(v);
-  var v2=document.createElement('video');v2.loop=true;v2.muted=true;v2.playsInline=true;v2.controls=true;v2.preload='metadata';
-  var s2=document.createElement('source');s2.src=B+'video/upload/v1795684023/WhatsApp_Video_2026-11-26_at_2.35.53_PM_md6otr.mp4';v2.appendChild(s2);
-  R.getElementById('vid2').appendChild(v2);
-  var tag=document.createElement('span');tag.className='fig';tag.textContent='CAR 31';tag.style.cssText='top:6px;bottom:auto;left:6px;pointer-events:none;z-index:2';R.getElementById('vid2').appendChild(tag);
-  var v3=document.createElement('video');v3.loop=true;v3.muted=true;v3.playsInline=true;v3.controls=true;v3.preload='metadata';
-  var s3=document.createElement('source');s3.src=B+'video/upload/v1795684633/WhatsApp_Video_2026-11-26_at_2.46.40_PM_ybfxmf.mp4';v3.appendChild(s3);
-  R.getElementById('vid3').appendChild(v3);
+  function indexOf(k){for(var i=0;i<MEDIA.length;i++)if(MEDIA[i].key===k)return i;return -1}
 
-  /* Auto-play each driveline video when it scrolls into view; pause when it leaves */
-  [v,v2,v3].forEach(function(x){x.muted=true;x.setAttribute('muted','');x.setAttribute('playsinline','')});
+  function mkVideo(m,controls){
+    var v=document.createElement('video');
+    v.loop=true;v.muted=true;v.playsInline=true;v.preload='metadata';v.controls=!!controls;
+    v.setAttribute('muted','');v.setAttribute('playsinline','');
+    if(controls)v.autoplay=true;
+    var s=document.createElement('source');s.src=m.u;v.appendChild(s);
+    return v;
+  }
+  function mkThumb(i,extraCls){
+    var m=MEDIA[i];
+    var b=document.createElement('button');b.type='button';b.className='gth'+(extraCls?' '+extraCls:'')+(WT[m.key]?' wt':'');b.setAttribute('aria-label','Open '+m.c);
+    var el;
+    if(m.t==='v'){el=mkVideo(m,false)}
+    else{el=document.createElement('img');el.src=m.u;el.alt=m.c;el.loading='lazy';
+      el.onerror=function(){b.classList.add('bad');b.textContent='Image unavailable'}}
+    b.appendChild(el);
+    if(m.t==='v'){
+      var vb=document.createElement('span');vb.className='vb'+(WT[m.key]?' wt':'');b.appendChild(vb);
+      if(m.key==='v2'){var tag=document.createElement('span');tag.className='fig';tag.textContent='CAR 31';tag.style.cssText='top:6px;bottom:auto;left:6px;z-index:2';b.appendChild(tag)}
+    }else{
+      var f=document.createElement('span');f.className='fig';f.textContent=m.fig;b.appendChild(f);
+    }
+    b.addEventListener('click',function(){
+      if(WT[m.key]&&window.openWalkthroughPlayer&&window.openWalkthroughPlayer(WT[m.key]))return;
+      openLb(i);
+    });
+    return b;
+  }
+
+  var hero=R.querySelector('[data-hero]');
+  if(hero){var hb=mkThumb(indexOf('1'),'hero-img');hero.replaceWith(hb)}
+  [].forEach.call(R.querySelectorAll('[data-figs]'),function(g){
+    g.getAttribute('data-figs').split(',').forEach(function(k){g.appendChild(mkThumb(indexOf(k)))});
+  });
+
+  /* ── lightbox ── */
+  var ov=null,cur=0;
+  function renderLb(){
+    var m=MEDIA[cur],stage=ov.querySelector('.lb-stage');stage.innerHTML='';
+    var el;
+    if(m.t==='v'){el=mkVideo(m,true)}else{el=document.createElement('img');el.src=m.u;el.alt=m.c}
+    stage.appendChild(el);
+    ov.querySelector('.lb-cap').textContent=m.c+'  ·  '+(cur+1)+' / '+MEDIA.length;
+  }
+  function go(n){var L=MEDIA.length,d=n<cur?-1:1;cur=(n+L)%L;if(WT[MEDIA[cur].key]&&window.openWalkthroughPlayer)cur=(cur+d+L)%L;renderLb()}
+  function closeLb(){if(ov){ov.remove();ov=null}document.removeEventListener('keydown',onKey)}
+  function onKey(e){if(e.key==='Escape')closeLb();else if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)}
+  function btn(txt,cls,fn,label){var b=document.createElement('button');b.type='button';b.className='lb-btn '+cls;b.textContent=txt;b.setAttribute('aria-label',label);b.onclick=function(e){e.stopPropagation();fn()};return b}
+  function openLb(i){
+    closeLb();cur=i;
+    ov=document.createElement('div');ov.className='lb';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+    var st=document.createElement('div');st.className='lb-stage';st.onclick=function(e){e.stopPropagation()};
+    var cp=document.createElement('div');cp.className='lb-cap';
+    ov.appendChild(st);ov.appendChild(cp);
+    ov.appendChild(btn('✕','lb-x',closeLb,'Close'));
+    ov.appendChild(btn('‹','lb-p',function(){go(cur-1)},'Previous'));
+    ov.appendChild(btn('›','lb-n',function(){go(cur+1)},'Next'));
+    ov.onclick=closeLb;
+    R.appendChild(ov);renderLb();
+    document.addEventListener('keydown',onKey);
+    var tx=null;
+    ov.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+    ov.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1))});
+  }
+
+  /* Auto-play thumbnail videos only while visible */
+  var vids=[].slice.call(R.querySelectorAll('.gth video'));
+  vids.forEach(function(x){x.muted=true;x.setAttribute('muted','');x.setAttribute('playsinline','')});
   if('IntersectionObserver' in window){
     var dlVis=new IntersectionObserver(function(es){es.forEach(function(e){
-      var vid=e.target;
-      if(e.isIntersecting){var p=vid.play();if(p&&p.catch)p.catch(function(){})}
-      else vid.pause();
+      var p;if(e.isIntersecting){p=e.target.play();if(p&&p.catch)p.catch(function(){})}else e.target.pause();
     })},{threshold:.35});
-    [v,v2,v3].forEach(function(x){dlVis.observe(x)});
+    vids.forEach(function(x){dlVis.observe(x)});
   }
 })();
 
@@ -7713,6 +7796,16 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
 .yt-side{display:none;flex:none;width:240px;position:sticky;top:64px;align-self:flex-start;max-height:calc(100vh - 64px);overflow-y:auto;padding:0 12px 24px;scrollbar-width:none}
 .yt-side::-webkit-scrollbar{display:none}
 @media(min-width:1000px){.yt-side{display:block}.yt-side-off .yt-side{display:none}}
+@media(min-width:1000px){.yt-side .yt-dx{display:none!important}}
+/* desktop sidebar playlists (large cards); they stand in for the topic chips */
+.yt-pc{display:block;width:100%;margin:0 0 6px;padding:8px;border:0;border-radius:10px;background:none;color:#f1f1f1;font:inherit;text-align:left;cursor:pointer}
+.yt-pc:hover{background:rgba(255,255,255,.07)}
+.yt-pc.on{background:rgba(255,255,255,.1);box-shadow:inset 3px 0 #E8232B}
+.yt-pc:focus-visible{outline:2px solid #3ea6ff}
+.yt-pc .yt-th{display:block;border-radius:8px}
+.yt-pc b{display:block;margin-top:8px;font-size:14px;font-weight:600;line-height:1.3}
+.yt-pc small{display:block;margin-top:3px;font-size:12px;color:#aaa}
+@media(min-width:1000px){.yt-layout:not(.yt-side-off) #ytChips{display:none}.yt-layout:not(.yt-side-off) .yt-main{padding-top:12px}}
 .yt-sl{display:flex;align-items:center;gap:20px;width:100%;height:40px;padding:0 12px;border:0;border-radius:10px;background:none;color:#f1f1f1;font:inherit;font-size:14px;text-align:left;cursor:pointer;text-decoration:none}
 .yt-sl:hover{background:rgba(255,255,255,.1)}
 .yt-sl.on{background:rgba(255,255,255,.1);font-weight:500}
@@ -7823,8 +7916,8 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
 .wt-poster::after{content:'';position:absolute;inset:0;background:rgba(10,12,16,.3)}
 .wt-poster.none{cursor:default;display:flex;align-items:center;justify-content:center;color:var(--text-sec);font-size:14px}
 .wt-poster.none::after{display:none}
-.wt-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#E8232B;z-index:1;display:flex;align-items:center;justify-content:center}
-.wt-play::before{content:'';margin-left:4px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.wt-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#38bdf8;z-index:1;display:flex;align-items:center;justify-content:center}
+.wt-play::before{content:'';margin-left:4px;border-left:16px solid #082f49;border-top:10px solid transparent;border-bottom:10px solid transparent}
 .wt-err{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--text-sec);font-size:14px;z-index:2}
 /* custom controls */
 .wt-ctl{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:4px;padding:6px 8px;background:rgba(5,6,10,.88);opacity:0;pointer-events:none;transition:opacity .2s}
@@ -7855,13 +7948,16 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
   <div class="yt-layout" id="ytLayout">
     <div class="yt-side" role="navigation" aria-label="Explanations menu">
       <button class="yt-sl on" id="ytSideHome" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-6h-5v6H4z"/></svg><span>Home</span></button>
-      <button class="yt-sl" id="ytSidePlay" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h13M3 11h8M3 16h8"/><path d="M15 13.5l6 3.5-6 3.5z"/></svg><span>Play all</span></button>
-      <div class="yt-sep"></div>
-      <div class="yt-sh">Explore</div>
-      <a class="yt-sl" href="#projects"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Projects</span></a>
-      <a class="yt-sl" href="#casestudies"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="8" y="3" width="8" height="4" rx="2"/><path d="M8 12h8M8 16h5"/></svg><span>Investigations</span></a>
-      <a class="yt-sl" href="#about"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About</span></a>
-      <a class="yt-sl" href="#contact"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/></svg><span>Contact</span></a>
+      <div class="yt-sh">Playlists</div>
+      <div id="ytSideLists"></div>
+      <div class="yt-sep yt-dx"></div>
+      <button class="yt-sl yt-dx" id="ytSidePlay" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h13M3 11h8M3 16h8"/><path d="M15 13.5l6 3.5-6 3.5z"/></svg><span>Play all</span></button>
+      <div class="yt-sep yt-dx"></div>
+      <div class="yt-sh yt-dx">Explore</div>
+      <a class="yt-sl yt-dx" href="#projects"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Projects</span></a>
+      <a class="yt-sl yt-dx" href="#casestudies"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="8" y="3" width="8" height="4" rx="2"/><path d="M8 12h8M8 16h5"/></svg><span>Investigations</span></a>
+      <a class="yt-sl yt-dx" href="#about"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About</span></a>
+      <a class="yt-sl yt-dx" href="#contact"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/></svg><span>Contact</span></a>
     </div>
     <div class="yt-main">
       <button class="yt-backrow" id="ytBackRow" type="button" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>All explanations</span></button>
@@ -7902,10 +7998,15 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
     {title:'Vertical Force Balance using Graph',desc:'Vertical force balance of the suspension model.',yt:'',mp4:'https://res.cloudinary.com/fvtkc10l/video/upload/v1794607822/3_srpvqy.mp4',thumb:'https://res.cloudinary.com/fvtkc10l/video/upload/so_90,w_640,f_jpg,q_auto/v1794607822/3_srpvqy.jpg',dur:''},
     {title:'Shock travel & Wheel travel methodology',desc:'Methodology for measuring shock travel and wheel travel.',yt:'',mp4:'https://res.cloudinary.com/fvtkc10l/video/upload/v1794609100/4_s6zy3k.mp4',thumb:'https://res.cloudinary.com/fvtkc10l/video/upload/so_77,w_640,f_jpg,q_auto/v1794609100/4_s6zy3k.jpg',dur:''},
     {title:'Motion Ratio Verification',desc:'Verification of the suspension motion ratio.',yt:'',mp4:'https://res.cloudinary.com/fvtkc10l/video/upload/v1794610005/5_bjvzdl.mp4',thumb:'https://res.cloudinary.com/fvtkc10l/video/upload/so_2,w_640,f_jpg,q_auto/v1794610005/5_bjvzdl.jpg',dur:''},
-    {title:'Full Wheel Travel and Damper Travel Verification',desc:'Verification of full wheel travel and damper travel of the suspension model.',yt:'',mp4:'https://res.cloudinary.com/fvtkc10l/video/upload/v1795269954/IMG_8912_okf1vh.mp4',thumb:'https://res.cloudinary.com/fvtkc10l/video/upload/so_89,w_640,f_jpg,q_auto/v1795269954/IMG_8912_okf1vh.jpg',dur:''}
+    {title:'Full Wheel Travel and Damper Travel Verification',desc:'Verification of full wheel travel and damper travel of the suspension model.',yt:'',mp4:'https://res.cloudinary.com/fvtkc10l/video/upload/v1795269954/IMG_8912_okf1vh.mp4',thumb:'https://res.cloudinary.com/fvtkc10l/video/upload/so_89,w_640,f_jpg,q_auto/v1795269954/IMG_8912_okf1vh.jpg',dur:''},
+    {title:'Problem Statement',desc:'Problem statement for the drive line and bump steer correction.',yt:'',mp4:'https://res.cloudinary.com/fvtkc10l/video/upload/v1795999975/IMG_8976_zxocva.mp4',thumb:'https://res.cloudinary.com/fvtkc10l/video/upload/so_2,w_640,f_jpg,q_auto/v1795999975/IMG_8976_zxocva.jpg',dur:''},
+    {title:'Lotus Shark Thought process',desc:'Thought process behind the Lotus Shark kinematic study for the drive line and bump steer correction.',yt:'',mp4:'https://res.cloudinary.com/fvtkc10l/video/upload/v1796001352/IMG_8978_pr9sdq.mp4',thumb:'https://res.cloudinary.com/fvtkc10l/video/upload/so_143,w_640,f_jpg,q_auto/v1796001352/IMG_8978_pr9sdq.jpg',dur:''}
   ];
-  var TAGS=['VD study 1','VD study 1','VD study 1','VD study 1','VD study 1','VD study 1'];
+  var TAGS=['VD study 1','VD study 1','VD study 1','VD study 1','VD study 1','VD study 1','Drive Line and Bump Steer Correction','Drive Line and Bump Steer Correction'];
   VIDEOS.forEach(function(v,i){v.tag=TAGS[i]||'VD study 1'});
+  /* heading shown above each playlist */
+  var LISTS={'VD study 1':{head:'Aim of Study 1: Baja ATV static analysis',panel:'Walkthroughs'},'Drive Line and Bump Steer Correction':{head:'Drive Line and Bump Steer Correction',panel:'Drive Line and Bump Steer Correction'}};
+  function inList(t){var a=[];VIDEOS.forEach(function(v,i){if(v.tag===t)a.push(i)});return a}
   var AVATAR="https://res.cloudinary.com/fvtkc10l/image/upload/v1791734500/Arpit_Malik_pic_qx6shm.jpg";
   var SPEEDS=[0.25,0.5,0.75,1,1.25,1.5,1.75,2],speed=1,uiT=0,spUI=null;
   var IC={
@@ -7919,7 +8020,7 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
   var $=function(i){return document.getElementById(i)};
   var root=$('ytRoot'),modal=root,pane=$('reelsPane'),homeV=$('ytHome'),watchV=$('ytWatch'),grid=$('ytGrid'),chipsEl=$('ytChips'),
       list=$('wtList'),player=$('wtPlayer'),nT=$('wtNT'),nD=$('wtND'),posEl=$('wtPos'),toast=$('ytToast');
-  var cur=-1,rows=[],filter='VD study 1',toastT=0;
+  var cur=-1,rows=[],filter='VD study 1',toastT=0,ov=null,ovPh=null,ovBo='';
   function ready(v){return !!(v.yt||v.mp4)}
   function thumbOf(v){return v.thumb||(v.yt?'https://img.youtube.com/vi/'+v.yt+'/hqdefault.jpg':'')}
   function fmt(t){t=isFinite(t)?Math.max(0,Math.floor(t)):0;return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2)}
@@ -7927,8 +8028,8 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
   function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){toast.classList.remove('on')},1800)}
   function mark(i){
     cur=i;
-    rows.forEach(function(r){r.btn.classList.toggle('on',r.i===i);r.idx.textContent=r.i===i?'▶':String(r.i+1)});
-    if(i>=0){nT.textContent=VIDEOS[i].title;nD.textContent=VIDEOS[i].desc;posEl.textContent=(i+1)+' / '+VIDEOS.length}
+    rows.forEach(function(r){r.btn.classList.toggle('on',r.i===i);r.idx.textContent=r.i===i?'▶':String(r.n)});
+    if(i>=0){nT.textContent=VIDEOS[i].title;nD.textContent=VIDEOS[i].desc;var g=inList(VIDEOS[i].tag);posEl.textContent=(g.indexOf(i)+1)+' / '+g.length}
   }
   /* ---- helpers ---- */
   function mkBtn(cls,html,label,fn){
@@ -8152,25 +8253,40 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
     });
     if(!n)grid.appendChild(el('div','yt-empty','No explanations here yet.'));
   }
+  /* ---- sidebar playlists ---- */
+  function renderSide(){
+    var box=$('ytSideLists');box.innerHTML='';
+    Object.keys(LISTS).forEach(function(t){
+      var g=inList(t);if(!g.length)return;
+      var on=t===filter,b=el('button','yt-pc'+(on?' on':''));b.type='button';b.setAttribute('aria-pressed',String(on));
+      var th=el('span','yt-th'),u=thumbOf(VIDEOS[g[0]]);if(u)th.style.backgroundImage='url("'+u+'")';
+      b.appendChild(th);b.appendChild(el('b','',t));b.appendChild(el('small','',g.length+(g.length===1?' video':' videos')));
+      b.addEventListener('click',function(){if(!watchV.hidden)showHome();else window.scrollTo(0,0);pickList(t)});
+      box.appendChild(b);
+    });
+  }
+  function pickList(t){filter=t;renderChips();renderSide();renderShelf();renderGrid();renderList()}
   function renderChips(){
     var tags=[];VIDEOS.forEach(function(v){if(tags.indexOf(v.tag)<0)tags.push(v.tag)});
     chipsEl.innerHTML='';
     tags.forEach(function(t){
       var b=el('button','yt-chip'+(t===filter?' on':''),t);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(t===filter));
-      b.addEventListener('click',function(){filter=t;renderChips();renderGrid()});
+      b.addEventListener('click',function(){pickList(t)});
       chipsEl.appendChild(b);
     });
   }
   /* ---- playlist panel ---- */
   function renderList(){
-    list.innerHTML='';rows=[];
+    list.innerHTML='';rows=[];var n=0;
+    list.parentNode.querySelector('h3').textContent=LISTS[filter].panel;
     VIDEOS.forEach(function(v,i){
+      if(v.tag!==filter)return;n++;
       var b=el('button','yt-li'+(ready(v)?'':' soon'));b.type='button';
-      var idx=el('span','yt-idx',String(i+1));
+      var idx=el('span','yt-idx',String(n));
       var info=el('div','yt-info');info.appendChild(el('div','yt-tt',v.title));info.appendChild(el('div','yt-meta','Arpit Malik'));
       b.appendChild(idx);b.appendChild(thumb(v));b.appendChild(info);
       b.addEventListener('click',function(){if(ready(v))load(i);else say('Coming soon')});
-      list.appendChild(b);rows.push({i:i,btn:b,idx:idx});
+      list.appendChild(b);rows.push({i:i,n:n,btn:b,idx:idx});
     });
   }
   /* ---- views ---- */
@@ -8198,8 +8314,14 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
     $('ytSideHome').classList.remove('on');$('ytSidePlay').classList.add('on');
     window.scrollTo(0,0);load(i);
   }
-  var first=-1,nReady=0;VIDEOS.forEach(function(v,i){if(ready(v)){nReady++;if(first<0)first=i}});
-  $('ytCount').textContent=VIDEOS.length+(VIDEOS.length===1?' video':' videos')+(nReady<VIDEOS.length?' · '+(VIDEOS.length-nReady)+' coming soon':'');
+  function firstReady(){return inList(filter).filter(function(i){return ready(VIDEOS[i])})[0]}
+  function renderShelf(){
+    var g=inList(filter),n=g.filter(function(i){return ready(VIDEOS[i])}).length;
+    homeV.querySelector('.yt-shelf h2').textContent=LISTS[filter].head;
+    $('ytCount').textContent=g.length+(g.length===1?' video':' videos')+(n<g.length?' · '+(g.length-n)+' coming soon':'');
+  }
+  function playAll(){var i=firstReady();if(i!=null)showWatch(i);else say('Coming soon')}
+  renderShelf();renderSide();
   renderChips();renderGrid();renderList();mark(-1);
   /* read each video's length from its file so the duration badge fills itself in */
   VIDEOS.forEach(function(v){
@@ -8215,12 +8337,56 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
   $('ytBack').addEventListener('click',showHome);
   backRow.addEventListener('click',showHome);
   $('tabReels').addEventListener('click',function(){if(pane.classList.contains('is-on')&&!watchV.hidden)showHome()});
-  $('ytSidePlay').addEventListener('click',function(){if(first>=0)showWatch(first);else say('Coming soon')});
-  $('ytPlayAll').addEventListener('click',function(){if(first>=0)showWatch(first);else say('Coming soon')});
+  $('ytSidePlay').addEventListener('click',playAll);
+  $('ytPlayAll').addEventListener('click',playAll);
   /* next video in the playlist when one ends */
   player.addEventListener('ended',function(){
-    for(var k=cur+1;k<VIDEOS.length;k++){if(ready(VIDEOS[k])){load(k);return}}
+    if(ov)return;
+    for(var k=cur+1;k<VIDEOS.length;k++){if(VIDEOS[k].tag===VIDEOS[cur].tag&&ready(VIDEOS[k])){load(k);return}}
   },true);
+  /* ---- same player, opened from other pages (e.g. the Driveline investigation) ----
+     The existing player element is moved into a full-screen overlay and put back on close,
+     so controls, speed, quality, skip gestures and shortcuts are identical to Explanations. */
+  (function(){
+    var st=document.createElement('style');
+    st.textContent='.wt-ov{position:fixed;inset:0;z-index:12000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}'+
+      '.wt-ov-box{width:min(960px,100%)}'+
+      '.wt-ov-t{color:#fff;font:600 16px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;margin:0 44px 10px 0}'+
+      '.wt-ov-d{color:rgba(255,255,255,.7);font:400 13px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;margin:10px 0 0}'+
+      '.wt-ov-x{position:absolute;top:12px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:20px;line-height:1;cursor:pointer}'+
+      '.wt-ov-x:hover{background:rgba(255,255,255,.26)}'+
+      '.wt-ov .wt-player{max-height:76vh;border-radius:10px}';
+    document.head.appendChild(st);
+  })();
+  function closeOv(){
+    if(!ov)return;
+    var v=vid();if(v&&!v.paused)v.pause();
+    exitFS();clearPlayer();
+    var o=ov;ov=null;
+    if(ovPh&&ovPh.parentNode)ovPh.parentNode.replaceChild(player,ovPh);
+    ovPh=null;o.remove();
+    document.body.style.overflow=ovBo;
+    cur=-1;mark(-1);
+  }
+  window.openWalkthroughPlayer=function(title){
+    var i=-1;VIDEOS.forEach(function(v,k){if(v.title===title)i=k});
+    if(i<0||!ready(VIDEOS[i]))return false;
+    closeOv();
+    var o=document.createElement('div');o.className='wt-ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',VIDEOS[i].title);
+    var box=document.createElement('div');box.className='wt-ov-box';
+    box.appendChild(el('h3','wt-ov-t',VIDEOS[i].title));
+    var x=el('button','wt-ov-x','\u2715');x.type='button';x.setAttribute('aria-label','Close');x.addEventListener('click',closeOv);
+    o.appendChild(x);o.appendChild(box);
+    o.addEventListener('click',function(e){if(e.target===o)closeOv()});
+    ovPh=document.createComment('wt-player');
+    player.parentNode.insertBefore(ovPh,player);
+    box.appendChild(player);
+    if(VIDEOS[i].desc)box.appendChild(el('p','wt-ov-d',VIDEOS[i].desc));
+    ovBo=document.body.style.overflow;document.body.style.overflow='hidden';
+    document.body.appendChild(o);ov=o;
+    load(i);
+    return true;
+  };
   /* pause when the tab is left */
   var wasOn=pane.classList.contains('is-on');
   new MutationObserver(function(){
@@ -8282,10 +8448,11 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
   player.addEventListener('dblclick',function(e){if(e.target===vid())toggleFS()});
   /* keyboard */
   document.addEventListener('keydown',function(e){
-    if(!pane.classList.contains('is-on')||watchV.hidden)return;
+    if(!ov&&(!pane.classList.contains('is-on')||watchV.hidden))return;
     var open_=player.querySelector('.wt-pn.open');
     if(e.key==='Escape'){
       if(open_){closeSettings()}
+      else if(ov){closeOv()}
       else if(root.classList.contains('pfs')){root.classList.remove('pfs');updFsIcons()}
       return;
     }
@@ -8500,7 +8667,7 @@ body.not-main .highlights-section{padding-top:64px;padding-bottom:0}
   .rl-tab{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:6px 2px 4px;margin:0;border:0;font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--text-sec);-webkit-tap-highlight-color:transparent}
   .rl-tab{min-width:0;white-space:nowrap}
   .rl-tab svg{width:26px;height:26px;stroke-width:1.6}
-  #tabReels svg{stroke:#FF3A42}
+  #tabReels svg{stroke:#38bdf8}
   .rl-tab.active{color:var(--text);font-weight:500;border:0}
   #tabAbout{display:flex}
   .tab-av-wrap{position:relative;display:block;width:32px;height:32px}
@@ -8519,7 +8686,7 @@ body.not-main .highlights-section{padding-top:64px;padding-bottom:0}
   .rl-tab:not(.active) svg{stroke:#FFFFFF}
   .rl-tab:not(.active):hover{background:rgba(255,255,255,.08)}
   .rl-tab.active{background:var(--gold);color:#0A0C10}
-  #tabReels svg{stroke:#FF3A42}
+  #tabReels svg{stroke:#38bdf8}
   #tabAbout .tab-av-wrap{position:relative;display:block;width:24px;height:24px}
   #tabAbout .tab-av{position:relative;display:block;width:24px;height:24px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--border2);background:var(--surface2);overflow:hidden}
   #tabAbout .tab-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%;border-radius:50%}
