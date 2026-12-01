@@ -8961,10 +8961,13 @@ body.not-main .highlights-section{padding-top:64px;padding-bottom:0}
   /* phones always open on Main (no restored tab, hash or scroll position); desktop still honours tab links */
   var EXPL_HASHES=['#explanations','#baja-atv-static-analysis','#driveline-explanation','#baja-atv-single-bump-dynamic-run','#single-bump-dynamic-run'];
   function openExplHash(){var h=location.hash;if(EXPL_HASHES.indexOf(h)<0)return false;show('reels',true);if(window.openExplanationList)window.openExplanationList(h.slice(1));window.scrollTo(0,0);return true}
-  window.addEventListener('hashchange',function(){if(EXPL_HASHES.indexOf(location.hash)>=0)openExplHash()});
+  /* project pages (A-arm, swap, dune, MBD, Avore, tractor...) opened straight from a #hash, e.g. resume links on phones */
+  var PROJ_HASHES=['baja','dune','gridx','escooter','avore','chassis','arm','driveline','tractor','swap','emoped','mbd'];
+  function openProjHash(){var h=location.hash.slice(1);if(PROJ_HASHES.indexOf(h)<0)return false;show(h,true);window.scrollTo(0,0);return true}
+  window.addEventListener('hashchange',function(){if(EXPL_HASHES.indexOf(location.hash)>=0)openExplHash();else openProjHash()});
   if(!dq.matches){
     try{history.scrollRestoration='manual'}catch(e){}
-    var home=function(){if(openExplHash())return;show('main',true);window.scrollTo(0,0)};
+    var home=function(){if(openExplHash()||openProjHash())return;show('main',true);window.scrollTo(0,0)};
     home();
     /* re-assert after load (late layout / hash jumps) and when the page is restored from the back-forward cache */
     window.addEventListener('load',function(){window.scrollTo(0,0)});
