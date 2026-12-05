@@ -7901,15 +7901,25 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
 .yt-shelf-btns{display:flex;align-items:center;gap:8px;flex:none}
 #ytRoot [hidden]{display:none!important}
 .yt-lists{padding-top:16px}
+.yt-lhr{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .yt-lh{font-size:20px;font-weight:700;line-height:1.3;color:#f1f1f1;margin:0}
 .yt-lp{font-size:13px;color:#aaa;margin:2px 0 16px}
 .yt-lg{display:grid;grid-template-columns:1fr;gap:22px}
 @media(min-width:600px){.yt-lg{grid-template-columns:repeat(2,1fr);gap:24px 16px}}
+@media(min-width:1000px){.yt-lg{grid-template-columns:repeat(3,1fr)}}
 .yt-lc{display:block;width:100%;padding:0;border:0;background:none;color:#f1f1f1;font:inherit;text-align:left;cursor:pointer}
 .yt-lc .yt-th{display:block;border-radius:12px}
 .yt-lc b{display:block;margin-top:10px;font-size:16px;font-weight:600;line-height:1.35}
 .yt-lc small{display:block;margin-top:3px;font-size:13px;color:#aaa}
 .yt-lc:focus-visible{outline:2px solid #3ea6ff;outline-offset:4px;border-radius:12px}
+.yt-hb{position:absolute;left:8px;top:8px;background:#0f2a40;color:#3ea6ff;font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px}
+@media(max-width:999px){
+.yt-lg{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+.yt-lc.hero{grid-column:1/-1}
+.yt-lc.hero b{font-size:17px}
+.yt-lc:not(.hero) b{font-size:14px;margin-top:8px}
+.yt-lc:not(.hero) small{font-size:12px}
+}
 @media(max-width:600px){.yt-shelf{flex-wrap:wrap}.yt-shelf-btns{width:100%}.yt-shelf-btns .yt-pill{flex:1;justify-content:center}}
 .yt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px 16px}
 @media(max-width:600px){.yt-grid{grid-template-columns:1fr;gap:20px}.yt-main{padding:0 12px 40px}}
@@ -8045,7 +8055,7 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
       <a class="yt-sl yt-dx" href="#contact"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/></svg><span>Contact</span></a>
     </div>
     <div class="yt-main">
-      <div class="yt-lists" id="ytLists" hidden><h2 class="yt-lh">Playlists</h2><p class="yt-lp">Pick a playlist to start watching.</p><div class="yt-lg" id="ytListGrid"></div></div>
+      <div class="yt-lists" id="ytLists" hidden><div class="yt-lhr"><h2 class="yt-lh">Playlists</h2><button class="yt-pill dark" id="ytListsShare" type="button" aria-label="Copy a direct link to the Explanations home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span id="ytListsShareT">Share link</span></button></div><p class="yt-lp">Pick a playlist to start watching.</p><div class="yt-lg" id="ytListGrid"></div></div>
       <button class="yt-backrow" id="ytListsBack" type="button" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>All playlists</span></button>
       <button class="yt-backrow" id="ytBackRow" type="button" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back to playlist</span></button>
       <div class="yt-chips" id="ytChips" role="tablist" aria-label="Topics"></div>
@@ -8349,7 +8359,7 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
     var box=$('ytSideLists');box.innerHTML='';
     Object.keys(LISTS).forEach(function(t){
       var g=inList(t);if(!g.length)return;
-      var on=t===filter,b=el('button','yt-pc'+(on?' on':''));b.type='button';b.setAttribute('aria-pressed',String(on));
+      var on=!allMode&&t===filter,b=el('button','yt-pc'+(on?' on':''));b.type='button';b.setAttribute('aria-pressed',String(on));
       var th=el('span','yt-th'),u=LISTS[t].img||thumbOf(VIDEOS[g[LISTS[t].cover||0]]);if(u)th.style.backgroundImage='url("'+u+'")';
       b.appendChild(th);b.appendChild(el('b','',t));b.appendChild(el('small','',g.length+(g.length===1?' video':' videos')));
       b.addEventListener('click',function(){if(!watchV.hidden)showHome();else window.scrollTo(0,0);pickList(t)});
@@ -8358,22 +8368,31 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
   }
   function renderLists(){
     var box=$('ytListGrid');box.innerHTML='';
+    var first=true;
     Object.keys(LISTS).forEach(function(t){
       var g=inList(t);if(!g.length)return;
-      var b=el('button','yt-lc');b.type='button';
+      var b=el('button','yt-lc'+(first?' hero':''));b.type='button';
       var th=el('span','yt-th'),u=LISTS[t].img||thumbOf(VIDEOS[g[LISTS[t].cover||0]]);if(u)th.style.backgroundImage='url("'+u+'")';
+      if(first){th.appendChild(el('span','yt-hb','Start here'));first=false}
       b.appendChild(th);b.appendChild(el('b','',LISTS[t].head));b.appendChild(el('small','',g.length+(g.length===1?' video':' videos')));
       b.addEventListener('click',function(){pickList(t);window.scrollTo(0,0)});
       box.appendChild(b);
     });
   }
   function pickList(t){
-    filter=t;inPl=true;renderChips();renderSide();renderShelf();renderGrid();renderList();applyView();
+    filter=t;inPl=true;allMode=false;renderChips();renderSide();renderShelf();renderGrid();renderList();applyView();
     /* address bar always holds this playlist's own shareable link */
     if(pane.classList.contains('is-on')){try{history.replaceState(null,'','#'+LISTS[t].hash)}catch(e){}}
   }
   /* shareable link: #driveline-explanation opens Explanations on the Drive Line and Bump Steer Correction playlist */
+  /* shareable link: #explanations-home opens Explanations on the all-playlists grid */
+  function showAllPlaylists(){
+    if(!watchV.hidden)resetHome();
+    inPl=false;allMode=true;renderSide();applyView();window.scrollTo(0,0);
+    try{history.replaceState(null,'','#explanations-home')}catch(e){}
+  }
   window.openExplanationList=function(hash){
+    if(hash==='explanations-home'){showAllPlaylists();return true}
     if(hash==='explanations')hash='baja-atv-static-analysis'; /* old shared links still work */
     if(hash==='single-bump-dynamic-run')hash='baja-atv-single-bump-dynamic-run';
     var t=null;Object.keys(LISTS).forEach(function(k){if(LISTS[k].hash===hash)t=k});
@@ -8381,14 +8400,14 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
     if(!watchV.hidden)resetHome();
     pickList(t);return true;
   };
-  function shareLink(){
-    var url=location.href.split('#')[0]+'#'+LISTS[filter].hash,btn=$('ytShareT');
+  function shareLink(home){
+    var hs=home===true,url=location.href.split('#')[0]+'#'+(hs?'explanations-home':LISTS[filter].hash),btn=$(hs?'ytListsShareT':'ytShareT');
     function done(ok){say(ok?'Link copied':'Copy failed - '+url);if(btn){btn.textContent=ok?'Copied':'Share link';setTimeout(function(){btn.textContent='Share link'},1800)}}
     function legacy(){
       try{var ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();done(ok)}catch(e){done(false)}
     }
     if(navigator.share&&window.matchMedia&&window.matchMedia('(hover: none)').matches){
-      navigator.share({title:LISTS[filter].head+' - Arpit Malik',url:url}).catch(function(e){if(e&&e.name!=='AbortError')legacy()});return;
+      navigator.share({title:(hs?'Explanations':LISTS[filter].head)+' - Arpit Malik',url:url}).catch(function(e){if(e&&e.name!=='AbortError')legacy()});return;
     }
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done(true)},legacy)}else legacy();
   }
@@ -8422,8 +8441,10 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
   }
   var pushed=false,skipPop=false,backRow=$('ytBackRow');
   /* phones: Explanations opens on the playlist list first; a playlist is entered by tapping it (desktop uses the sidebar instead) */
-  var MQ=window.matchMedia('(max-width:999px)'),inPl=false,listsV=$('ytLists'),listsBack=$('ytListsBack');
+  var MQ=window.matchMedia('(max-width:999px)'),inPl=false,allMode=false,listsV=$('ytLists'),listsBack=$('ytListsBack');
   function applyView(){
+    /* #explanations-home: all-playlists grid on every screen size */
+    if(allMode&&watchV.hidden){listsV.hidden=false;homeV.hidden=true;chipsEl.hidden=true;listsBack.hidden=true;return}
     if(!MQ.matches){listsV.hidden=true;listsBack.hidden=true;if(watchV.hidden){homeV.hidden=false;chipsEl.hidden=false}return}
     chipsEl.hidden=true;
     if(!watchV.hidden){listsV.hidden=true;listsBack.hidden=true;return}
@@ -8432,9 +8453,9 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
   }
   function showLists(){
     inPl=false;applyView();window.scrollTo(0,0);
-    try{history.replaceState(null,'','#explanations')}catch(e){}
+    try{history.replaceState(null,'','#explanations-home')}catch(e){}
   }
-  window.explReset=function(){inPl=false;if(!watchV.hidden)resetHome();else applyView()};
+  window.explReset=function(){inPl=false;allMode=false;if(!watchV.hidden)resetHome();else applyView()};
   if(MQ.addEventListener)MQ.addEventListener('change',applyView);else if(MQ.addListener)MQ.addListener(applyView);
   function resetHome(){
     exitFS();clearPlayer();cur=-1;mark(-1);
@@ -8443,6 +8464,7 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
     applyView();
   }
   function showHome(){
+    allMode=false;
     resetHome();window.scrollTo(0,0);
     if(pushed){pushed=false;skipPop=true;try{history.back()}catch(e){skipPop=false}}
   }
@@ -8451,6 +8473,7 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
     if(pushed){pushed=false;resetHome();window.scrollTo(0,0)}
   });
   function showWatch(i){
+    allMode=false;
     if(!pushed){try{history.pushState({ytw:1},'',location.href);pushed=true}catch(e){}}
     homeV.hidden=true;chipsEl.hidden=true;watchV.hidden=false;backRow.hidden=false;
     $('ytSideHome').classList.remove('on');$('ytSidePlay').classList.add('on');
@@ -8482,7 +8505,8 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
   $('tabReels').addEventListener('click',function(){if(pane.classList.contains('is-on')&&!watchV.hidden)showHome()});
   $('ytSidePlay').addEventListener('click',playAll);
   $('ytPlayAll').addEventListener('click',playAll);
-  $('ytShare').addEventListener('click',shareLink);
+  $('ytShare').addEventListener('click',function(){shareLink(false)});
+  $('ytListsShare').addEventListener('click',function(){shareLink(true)});
   /* next video in the playlist when one ends */
   player.addEventListener('ended',function(){
     if(ov)return;
@@ -8959,7 +8983,7 @@ body.not-main .highlights-section{padding-top:64px;padding-bottom:0}
   });
   ['baja','dune','gridx','escooter','emoped'].forEach(function(n){document.addEventListener(n+'-back',function(){show('main',true);setTimeout(function(){var t=document.getElementById('projects');if(t)t.scrollIntoView({behavior:'smooth'})},60)})});
   /* phones always open on Main (no restored tab, hash or scroll position); desktop still honours tab links */
-  var EXPL_HASHES=['#explanations','#baja-atv-static-analysis','#driveline-explanation','#baja-atv-single-bump-dynamic-run','#single-bump-dynamic-run'];
+  var EXPL_HASHES=['#explanations','#explanations-home','#baja-atv-static-analysis','#driveline-explanation','#baja-atv-single-bump-dynamic-run','#single-bump-dynamic-run'];
   function openExplHash(){var h=location.hash;if(EXPL_HASHES.indexOf(h)<0)return false;show('reels',true);if(window.openExplanationList)window.openExplanationList(h.slice(1));window.scrollTo(0,0);return true}
   /* project pages (A-arm, swap, dune, MBD, Avore, tractor...) opened straight from a #hash, e.g. resume links on phones */
   var PROJ_HASHES=['baja','dune','gridx','escooter','avore','chassis','arm','driveline','tractor','swap','emoped','mbd'];
