@@ -8455,7 +8455,9 @@ ul.pts li:before{content:"";position:absolute;left:2px;top:.85em;width:6px;heigh
     inPl=false;applyView();window.scrollTo(0,0);
     try{history.replaceState(null,'','#explanations-home')}catch(e){}
   }
-  window.explReset=function(){inPl=false;allMode=false;if(!watchV.hidden)resetHome();else applyView()};
+  /* opening the Explanations tab lands on the all-playlists home (desktop and phone) */
+  window.explReset=function(){inPl=false;allMode=true;renderSide();if(!watchV.hidden)resetHome();else applyView()};
+  window.explIsHome=function(){return allMode};
   if(MQ.addEventListener)MQ.addEventListener('change',applyView);else if(MQ.addListener)MQ.addListener(applyView);
   function resetHome(){
     exitFS();clearPlayer();cur=-1;mark(-1);
@@ -8945,7 +8947,7 @@ body.not-main .highlights-section{padding-top:64px;padding-bottom:0}
     mainP.classList.toggle('is-off',!m);reelsP.classList.toggle('is-on',r);studiesP.classList.toggle('is-on',s);aboutP.classList.toggle('is-on',a);journeyP.classList.toggle('is-on',j);bajaP.classList.toggle('is-on',b);duneP.classList.toggle('is-on',d);gridxP.classList.toggle('is-on',g);escP.classList.toggle('is-on',es);avoreP.classList.toggle('is-on',av);chassisP.classList.toggle('is-on',ch);armP.classList.toggle('is-on',ar);dlP.classList.toggle('is-on',dv);tractorP.classList.toggle('is-on',tf);swapP.classList.toggle('is-on',sw);emP.classList.toggle('is-on',em);mbP.classList.toggle('is-on',mb);
     pbCur=b?'baja':d?'dune':g?'gridx':es?'escooter':av?'avore':ch?'chassis':ar?'arm':dv?'driveline':tf?'tractor':sw?'swap':em?'emoped':mb?'mbd':null;pbBtn.classList.toggle('on',!!pbCur);
     [[tm,m],[tr,r],[tj,j],[ts,s],[ta,a]].forEach(function(x){x[0].classList.toggle('active',x[1]);x[0].setAttribute('aria-selected',String(x[1]))});
-    try{history.replaceState(null,'',b?'#baja':d?'#dune':g?'#gridx':es?'#escooter':av?'#avore':ch?'#chassis':ar?'#arm':dv?'#driveline':tf?'#tractor':sw?'#swap':em?'#emoped':mb?'#mbd':r?'#explanations':j?'#journey':s?'#studies':a?'#about':location.pathname+location.search)}catch(e){}
+    try{history.replaceState(null,'',b?'#baja':d?'#dune':g?'#gridx':es?'#escooter':av?'#avore':ch?'#chassis':ar?'#arm':dv?'#driveline':tf?'#tractor':sw?'#swap':em?'#emoped':mb?'#mbd':r?(window.explIsHome&&window.explIsHome()?'#explanations-home':'#explanations'):j?'#journey':s?'#studies':a?'#about':location.pathname+location.search)}catch(e){}
     if(!keepScroll&&!m)window.scrollTo(0,0);
     else if(!keepScroll){var ref=r?reelsP:j?journeyP:s?studiesP:a?aboutP:mainP,top=ref.getBoundingClientRect().top;if(top<64)window.scrollTo(0,window.pageYOffset+top-64)}
   }
